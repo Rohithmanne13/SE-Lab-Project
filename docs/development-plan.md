@@ -64,14 +64,17 @@ skill, API documentation, non-functional tests, wrap-up); each reviews and merge
 | 3.8 | Load and crash tests with recorded results | NFR-PERF-1-NFR-PERF-5, NFR-SAFE-3, NFR-SAFE-4, NFR-REL-2 | Suhith (#44) | Done |
 | 3.9 | Usage guide, Postman collection, README, `.env.example` | SE-7, UI-2, NFR-USE-1, CON-9 | Suhith (#45) | Done |
 | 3.10 | Skill evaluations, test results, defect log, Stage 3 review note, traceability, changelog | TQ-7, TQ-8, SB-2, SE-4, SE-5, AI-3, PR-4 | Suhith (#46); review points Rohith (#41) | Done |
-| 3.11 | Release `v0.3.0` | PR-4 | Rohith (#47) | After merge |
+| 3.11 | Release `v0.3.0` | PR-4 | Rohith (#47) | Done |
 
 ## Stage 4 - Review
 
-| # | Task | Requirements |
-|---|---|---|
-| 4.1 | Live demonstration of FR-1 to FR-5 in a client | FR-1-FR-5 |
-| 4.2 | Run simulate-transfer end-to-end, local-check live and brain-query live | SK-5, SK-4, SK-3 |
-| 4.3 | Walk through one requirement from brain note to ADR, code and test | SE-5 |
-| 4.4 | Final release tag `v1.0.0` (SRS release 1.0) and CHANGELOG | PR-4 |
-| 4.5 | Skill evaluations; Stage 4 review note | TQ-7, SB-2 |
+Done by Dhanush and Abhiram, two pull requests each; each reviews and merges the other's. Abhiram releases 1.0.0.
+
+| # | Task | Requirements | Owner | Status |
+|---|---|---|---|---|
+| 4.1 | Walkthrough of FR-2.6 from brain note to ADR, code and test; rehearsal runs of local-check and brain-query | SE-5, SK-3, SK-4 | Dhanush (#66) | Done |
+| 4.2 | Stage 4 skill evaluations (simulate-transfer and local-check rehearsal runs), traceability, development plan | TQ-7, SK-5, SK-4, SE-4, SE-5 | Abhiram (#68) | Done |
+| 4.3 | Demonstration runbook (FR-1 to FR-5 in Postman, the skills live, roles and timing); Stage 4 review note | FR-1-FR-5, UI-2, SB-2 | Dhanush (#67) | Done |
+| 4.4 | Release 1.0.0 preparation: version, CHANGELOG, README, review points, AI-session note | PR-4, SB-2, AI-3 | Abhiram (#69) | Done |
+| 4.5 | Final release tag `v1.0.0` (SRS release 1.0) | PR-4 | Abhiram (#70) | Done at the release |
+| 4.6 | Live review: demonstration, skills live, walkthrough | FR-1-FR-5, SK-3-SK-5, SE-5 | Dhanush and Abhiram (#71) | At the review |

@@ -2,6 +2,49 @@
 
 Test documentation for SRS **TQ-7**: skill evaluations run before each stage submission. Each skill's `## Evaluation` section defines its checks; results are recorded here, newest first.
 
+## Stage 4 - all skills (release 1.0.0)
+
+- **Date:** Stage 4 review (#71); recorded before the release from the rehearsal runs (#68)
+- **Overall:** PASS. SK-3, SK-4 and SK-5 are also run live in the review itself (`docs/demo/stage-4-demo.md`).
+
+### simulate-transfer (SK-5)
+
+| Run | Result |
+|---|---|
+| Abhiram P B S, Stage 4 rehearsal, 2026-11-29 (`--by`) | PASS 5/5 steps, reconciliation PASSED |
+| CI, job "build, lint, test", every push and pull request | PASS 5/5 steps, reconciliation PASSED |
+
+### local-check (SK-4)
+
+| Member | OS | Result |
+|---|---|---|
+| Rudraraju Dhanush Varma | Linux 6.9.3-76060903-generic | PASS 5/5 steps - build, tests, server, `GET /health` 200, report (2026-11-29) |
+| Abhiram P B S | Linux 6.18.58.1-microsoft-standard-WSL2 | PASS 5/5 steps - build, tests, server, `GET /health` 200, report (2026-11-29) |
+
+With the Stage 3 runs of Rohith and Suhith, local-check has passed on every member's machine (NFR-PORT-1).
+
+### brain-query (SK-3)
+
+| Check | Result |
+|---|---|
+| Rudraraju Dhanush Varma, Stage 4 rehearsal, 2026-11-29 | answered "Which status code is returned when an Idempotency-Key is reused with a different payload?" - cited [[srs-requirements]], [[idempotency-key-header-draft]] |
+| `eval_query.py` - 15 fixed questions | PASS - 15/15 |
+
+### brain-ingest (SK-1), brain-refine (SK-2)
+
+| Check | Result |
+|---|---|
+| `refine.py check` | PASS - inbox empty, 0 broken links |
+| `python3 -m unittest tests.test_brain_tools tests.test_brain_refine tests.test_brain_query` | PASS - 22 tests |
+
+### Supporting checks
+
+| Check | Result |
+|---|---|
+| `validate_skills.py`, `validate_adrs.py`, `validate_brain.py` | PASS - 5 skills, 4 ADRs, 28 notes |
+| `sh ./mvnw -B verify` | PASS - 166 tests, coverage gate met |
+| `python3 -m unittest discover -s tests` | PASS - 61 tests, including `tests/test_demo_docs.py` for the requirement walkthrough |
+
 ## Stage 3 - all skills
 
 - **Date:** Stage 3 submission (#46)

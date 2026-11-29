@@ -75,6 +75,20 @@ unless a path is given.
 | AI-3 ai-session note | #41 | I: `ai-session-2026-11-28-stage-3-build` | - | `ai-session-2026-11-28-stage-3-build` |
 | PR-4 release | #47 | I: `CHANGELOG.md` 0.3.0, tag `v0.3.0` | - | `keep-a-changelog`, `semantic-versioning` |
 
+## Stage 4 deliverables
+
+| Requirement | Issue | Test / verification | Skill | Brain note / document |
+|---|---|---|---|---|
+| FR-1 - FR-5 live demonstration in a client | #67, #71 | D: `docs/demo/stage-4-demo.md` sections 4-6 with the Postman collection; T: `tests/test_demo_docs.py` | simulate-transfer | `docs/user-guide.md` |
+| SK-5 simulate-transfer end to end | #68, #71 | D: live run; T: rehearsal run in `skill-evaluations.md` Stage 4, CI step | simulate-transfer | `agent-skills-format` |
+| SK-4 local-check live | #68, #71 | D: live run; T: rehearsal runs of Dhanush and Abhiram | local-check | `agent-skills-format` |
+| SK-3 brain-query live | #66, #71 | D: live run; T: `eval_query.py` 15/15, logged rehearsal query | brain-query | `idempotency-key-header-draft` |
+| SE-5 walkthrough brain note -> ADR -> code -> test | #66, #71 | D: `docs/demo/requirement-walkthrough.md` (FR-2.6); T: `tests/test_demo_docs.py` | brain-query | `idempotency-key-header-draft`, ADR-0002 |
+| SB-2 stage review note | #67, #69 | I: `stage-4-review` | - | `stage-4-review` |
+| TQ-7 skill evaluations | #68 | I: `docs/testing/skill-evaluations.md` Stage 4 | all five skills | - |
+| AI-3 ai-session note | #69 | I: `ai-session-2026-11-28-stage-4-preparation` | - | `ai-session-2026-11-28-stage-4-preparation` |
+| PR-4 final release | #69, #70 | I: `CHANGELOG.md` 1.0.0, tag `v1.0.0` | - | `keep-a-changelog`, `semantic-versioning` |
+
 ## Product and quality requirements (seeded from SRS Appendix D)
 
 | Requirement | Method | Issue | Test / verification | Skill | Brain note |
