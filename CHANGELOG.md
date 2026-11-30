@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-01
+
+Stage 4 - Review. Release 1.0 of the SRS: the final release of the project.
+
+### Added
+
+- Stage 4 demonstration runbook `docs/demo/stage-4-demo.md`: FR-1 to FR-5 in Postman, simulate-transfer, local-check and brain-query live, roles and timing (SRS 6.8, UI-2).
+- Requirement walkthrough `docs/demo/requirement-walkthrough.md`: FR-2.6 from brain note to SRS, ADR, design, code and tests (SE-5), with `tests/test_demo_docs.py` keeping both documents consistent with the repository.
+- Stage 4 skill evaluations, traceability and development plan; Stage 4 review note and AI-session note (TQ-7, SE-4, SE-5, SB-2, AI-3).
+
+### Changed
+
+- Version 1.0.0 in `pom.xml`, `GET /health` and `docs/api/openapi.yaml`; README status.
+
+### Fixed
+
+- The Stage 2 local-check rows of `docs/testing/skill-evaluations.md` point to the Stage 3 runs (#64).
+
 ## [0.3.0] - 2026-11-28
 
 Stage 3 - Testing and CI.
@@ -58,7 +76,8 @@ Stage 1 - Requirements.
 - CI skeleton on GitHub Actions: build/lint/test, secret scanning, SKILL.md and brain-note validation (PR-5, SEC-8, SEC-9).
 - Development plan (SE-4), traceability matrix (SE-5), skill evaluation record (TQ-7) and regression tests (TQ-8).
 
-[Unreleased]: https://github.com/Rohithmanne13/SE-Lab-Project/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/Rohithmanne13/SE-Lab-Project/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/Rohithmanne13/SE-Lab-Project/compare/v0.3.0...v1.0.0
 [0.3.0]: https://github.com/Rohithmanne13/SE-Lab-Project/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/Rohithmanne13/SE-Lab-Project/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/Rohithmanne13/SE-Lab-Project/releases/tag/v0.1.0
