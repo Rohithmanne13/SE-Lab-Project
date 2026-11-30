@@ -24,6 +24,7 @@ Instructions for AI coding agents (Claude Code, Copilot, Codex and similar) work
 | `scripts/ci/` | CI validators for the vault, the skills and the ADRs; the coverage report. |
 | `scripts/nfr/` | Load test (NFR-PERF-1-5) and crash test (NFR-SAFE-3/4, NFR-REL-2); results in `docs/testing/`. |
 | `docs/api/` | API contract `openapi.yaml` (source of truth for the API, SE-7) and the Postman collection (UI-2). |
+| `docs/demo/` | Stage 4 review: demonstration runbook (`stage-4-demo.md`) and requirement walkthrough (`requirement-walkthrough.md`). |
 | `tests/` | Python tests of the skills, CI scripts, NFR helpers and API documentation (TQ-8). |
 | `docs/` | SRS, course material, design (`docs/design/`), ADRs (`docs/adr/`), development plan, traceability matrix, test documentation. |
 | `.github/workflows/ci.yml` | CI: build/lint/test, secret scan, SKILL.md validation, brain-note validation. |
