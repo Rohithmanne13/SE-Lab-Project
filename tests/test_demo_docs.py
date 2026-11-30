@@ -1,7 +1,9 @@
 """Checks of the Stage 4 review documents (SRS 6.8, UI-2, SE-5, TQ-8).
 
-The requirement walkthrough docs/demo/requirement-walkthrough.md must quote existing files, line ranges and test
-methods, so the live walkthrough never points at something that has moved. Run: python3 -m unittest tests.test_demo_docs -v
+The demonstration runbook docs/demo/stage-4-demo.md must name only Postman requests that exist in the collection and
+cover every request of its demo flow; every repository path it quotes must exist. The requirement walkthrough
+docs/demo/requirement-walkthrough.md must quote existing files, line ranges and test methods, so the live walkthrough
+never points at something that has moved. Run: python3 -m unittest tests.test_demo_docs -v
 """
 import json
 import re
@@ -55,3 +57,24 @@ class WalkthroughTest(unittest.TestCase):
             matches = list((REPO / "src" / "test").rglob(f"{cls}.java"))
             self.assertEqual(len(matches), 1, cls)
             self.assertIn(f"void {method}(", matches[0].read_text(encoding="utf-8"), f"{cls}.{method}")
+
+
+class RunbookTest(unittest.TestCase):
+    text = (DEMO / "stage-4-demo.md").read_text(encoding="utf-8")
+
+    def test_every_demo_flow_request_is_part_of_the_runbook(self):
+        for name in request_names()["1 Demo flow (FR-1 to FR-5)"]:
+            base = name.split(" (")[0]
+            self.assertTrue(name in self.text or base in self.text, f"runbook does not mention '{name}'")
+
+    def test_every_error_example_is_mentioned(self):
+        for name in request_names()["2 Error examples"]:
+            self.assertIn(name.rsplit(" - ", 1)[0], self.text, name)
+
+    def test_quoted_paths_exist(self):
+        for path in quoted_paths(self.text):
+            self.assertTrue((REPO / path).exists(), path)
+
+    def test_agenda_covers_every_stage_4_deliverable(self):
+        for item in ("FR-1", "FR-2", "FR-3", "FR-4", "FR-5", "SK-5", "SK-4", "SK-3", "SE-5", "PR-4"):
+            self.assertRegex(self.text.split("## 2.")[0], rf"\b{item}\b", item)
