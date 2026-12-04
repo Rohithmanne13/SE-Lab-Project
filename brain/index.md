@@ -29,6 +29,7 @@ Every note starts with the front matter required by DR-8 (`title`, `type`, `stat
 - [[stage-3-review]] - Stage 3 review note (SB-2).
 - [[stage-4-review]] - Stage 4 review note (SB-2).
 - [[ai-session-2026-11-28-stage-3-build]] - AI session: preparing the Stage 3 deliverables (AI-3).
+- [[ai-session-2026-12-04-submission-map]] - AI session: mapping the course submissions to the repository (AI-3).
 - [[ai-session-2026-11-28-stage-4-preparation]] - AI session: preparing the Stage 4 deliverables (AI-3).
 - [[ai-session-2026-11-23-stage-2-preparation]] - AI session: preparing the Stage 2 deliverables (AI-3).
 - [[ai-session-2026-11-11-srs-condensing]] - AI session: condensing the SRS to 15 pages (AI-3).
