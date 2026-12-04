@@ -20,7 +20,7 @@ A backend that exposes a RESTful API to create users and per-currency wallets, m
 | Path | What it is |
 |---|---|
 | `docs/submissions.md` | Where each course submission item is (Submissions 1 to 4) - start here. |
-| `docs/final-report.md`, `docs/final-report.pdf`, `docs/final-report.tex` | Final project report (6 pages) and its LaTeX source. |
+| `docs/Team007_Report.pdf`, `docs/Team007_Report.tex` | Final project report (6 pages) and its LaTeX source. |
 | `docs/srs/` | Submitted SRS - the requirements baseline (PDF and DOCX). |
 | `docs/api/` | API contract `openapi.yaml` (OpenAPI 3.1) and the Postman collection (SE-7, UI-2). |
 | `docs/user-guide.md` | Step-by-step usage of FR-1 to FR-5 with cURL. |

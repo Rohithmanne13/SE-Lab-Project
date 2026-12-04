@@ -100,7 +100,7 @@ unless a path is given.
 | TQ-8 defect index | #76 | I: `docs/defects.md`; T: the regression test in each row | - | - |
 | SE-7 where each deliverable is | #76 | I: `docs/submissions.md`, `tests/README.md`, `skills/README.md` | - | - |
 | PR-4 patch release | #78 | I: `CHANGELOG.md` 1.0.1, tag `v1.0.1` | - | `keep-a-changelog`, `semantic-versioning` |
-| SB-2, SE-5 final project report | #78 | I: `docs/final-report.md`, `docs/final-report.pdf`, `docs/final-report.tex` | - | all stage review notes |
+| SB-2, SE-5 final project report | #78 | I: `docs/Team007_Report.pdf`, `docs/Team007_Report.tex` | - | all stage review notes |
 
 ## Product and quality requirements (seeded from SRS Appendix D)
 
