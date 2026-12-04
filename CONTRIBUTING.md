@@ -54,7 +54,7 @@ Open an Issue labelled as a bug with steps to reproduce. The fixing pull request
 
 ## Releases (PR-4)
 
-- Versions follow Semantic Versioning: `v0.1.0`, `v0.2.0`, ... for the stage releases during development, and `v1.0.0` for the final Stage 4 release (SRS release 1.0).
+- Versions follow Semantic Versioning: `v0.1.0`, `v0.2.0`, ... for the stage releases during development, and `v1.0.0` for the final Stage 4 release (SRS release 1.0); a later fix to the final release is a patch release (`v1.0.1`).
 - Before tagging, move the `## [Unreleased]` entries in `CHANGELOG.md` into a new version section with the release date.
 - Tag `main` after the release pull request is merged: `git tag -a v0.1.0 -m "Stage 1" && git push origin v0.1.0`.
 
