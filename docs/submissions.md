@@ -1,6 +1,6 @@
 # Course submissions: where each deliverable is
 
-Every item the course asked for, per submission, and the path that holds it. Release `v1.0.0` contains all of them.
+Every item the course asked for, per submission, and the path that holds it. Release `v1.0.1` contains all of them.
 Where our path differs from the one the brief names, the last column says why. Requirement IDs refer to the submitted
 SRS (`docs/srs/Team007_SRS_Submission.pdf`).
 
@@ -44,4 +44,5 @@ SRS (`docs/srs/Team007_SRS_Submission.pdf`).
 | Live demonstration of FR-1 to FR-5 in a client; skills live | `docs/demo/stage-4-demo.md`; `docs/api/financial-ledger.postman_collection.json` |
 | Walkthrough of one requirement from brain note to ADR, code and test | `docs/demo/requirement-walkthrough.md` (FR-2.6) |
 | Review note for each stage | `brain/projects/financial-ledger/stage-1-review.md` to `stage-4-review.md` |
-| Final release tag | `v1.0.0`; `CHANGELOG.md` |
+| Final release tag | `v1.0.0` (Stage 4), `v1.0.1` (this documentation); `CHANGELOG.md` |
+| Final project report | [`docs/final-report.md`](final-report.md) and [`docs/final-report.pdf`](final-report.pdf) (6 pages); LaTeX source [`docs/final-report.tex`](final-report.tex) |
