@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- The final report is one submission version: `docs/Team007_Report.pdf`, compiled from `docs/Team007_Report.tex` (with `docs/Team007_Report_architecture.png`); `docs/final-report.md`, `.pdf` and `.tex` removed; no "team lead" label (#82).
+- The final report is one submission version: `docs/Team007_Report.pdf`, compiled from the self-contained `docs/Team007_Report.tex` (architecture diagram drawn in TikZ); `docs/final-report.md`, `.pdf` and `.tex` removed; no "team lead" label (#82).
 
 ### Fixed
 

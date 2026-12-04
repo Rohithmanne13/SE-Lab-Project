@@ -1,6 +1,6 @@
 % Team 007 - Final Report: Financial Ledger & Digital Wallet API
 % Team007_Report.tex - final project report. Compile with pdflatex (run twice) or tectonic.
-% Needs Team007_Report_architecture.png in the same folder.
+% Self-contained: the architecture diagram is drawn with TikZ below.
 \documentclass[10pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -8,6 +8,8 @@
 \usepackage[a4paper,margin=14mm]{geometry}
 \usepackage{microtype}
 \usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
 \usepackage{xcolor}
 \usepackage{array}
 \usepackage{booktabs}
@@ -102,7 +104,47 @@ CI-1 (TLS beyond localhost) & Not done, by scope & Release 1.0 runs only on loca
 Our central decision: correctness lives in the database's single-writer transaction, not in application locks. Every deposit, transfer and reversal is one \code{BEGIN IMMEDIATE} unit of work that takes SQLite's only write lock before the first balance is read, so races and double charges cannot happen by construction.
 
 \begin{center}
-\includegraphics[width=0.62\linewidth]{Team007_Report_architecture.png}
+\resizebox{0.66\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\footnotesize,
+  box/.style={draw=black!45, rounded corners=2pt, align=center, inner sep=2pt},
+  layer/.style={draw=black!35, rounded corners=4pt},
+  lbl/.style={anchor=west, font=\sffamily\footnotesize\bfseries},
+  sub/.style={font=\sffamily\scriptsize, text=black!60},
+  arr/.style={-{Stealth[length=1.8mm]}, draw=black!45}]
+% title
+\node[font=\sffamily\small\bfseries] at (6,9.25) {Every money request is one transaction holding the single SQLite write lock};
+% api layer
+\draw[layer] (0,7.35) rectangle (12,8.85);
+\node[lbl] at (0.2,8.55) {api: HTTP, authentication, validation};
+\node[box, minimum width=3.6cm, minimum height=6mm] at (2.1,7.85) {Filters: ID, size, API key};
+\node[box, minimum width=3.6cm, minimum height=6mm] at (6.0,7.85) {Controllers: strict JSON};
+\node[box, minimum width=3.6cm, minimum height=6mm] at (9.9,7.85) {Errors: RFC 9457 problems};
+\draw[arr] (6,7.35) -- (6,6.95);
+% service layer
+\draw[layer] (0,4.35) rectangle (12,6.95);
+\node[lbl] at (0.2,6.65) {service: business rules, units of work};
+\draw[rounded corners=3pt, draw=blue!60, line width=0.9pt, fill=blue!6] (0.3,4.55) rectangle (8.95,6.35);
+\node[anchor=west, font=\sffamily\scriptsize\bfseries] at (0.45,6.1) {One BEGIN IMMEDIATE transaction holds the write lock to COMMIT};
+\node[box, fill=white, minimum width=1.8cm, minimum height=9mm] (s1) at (1.40,5.2) {\textbf{Look up key}\\[-1pt]{\scriptsize\color{black!60}replay or 422}};
+\node[box, fill=white, minimum width=1.8cm, minimum height=9mm] (s2) at (3.45,5.2) {\textbf{Check funds}\\[-1pt]{\scriptsize\color{black!60}and wallets}};
+\node[box, fill=white, minimum width=1.8cm, minimum height=9mm] (s3) at (5.50,5.2) {\textbf{Post entries}\\[-1pt]{\scriptsize\color{black!60}and balances}};
+\node[box, fill=white, minimum width=1.8cm, minimum height=9mm] (s4) at (7.55,5.2) {\textbf{Store reply}\\[-1pt]{\scriptsize\color{black!60}then COMMIT}};
+\draw[arr] (s1) -- (s2);
+\draw[arr] (s2) -- (s3);
+\draw[arr] (s3) -- (s4);
+\node[box, minimum width=2.5cm, minimum height=13mm] at (10.5,5.35) {\textbf{Reconciliation}\\[-1pt]{\scriptsize\color{black!60}and queries: one}\\[-2pt]{\scriptsize\color{black!60}read snapshot}};
+\draw[arr] (6,4.35) -- (6,3.95);
+% persistence layer
+\draw[layer] (0,2.45) rectangle (12,3.95);
+\node[lbl] at (0.2,3.65) {persistence: SQL behind interfaces tests can replace};
+\node[box, minimum width=3.6cm, minimum height=6mm] at (2.1,2.95) {TransactionRunner};
+\node[box, minimum width=3.6cm, minimum height=6mm] at (6.0,2.95) {Repositories: plain SQL};
+\node[box, minimum width=3.6cm, minimum height=6mm] at (9.9,2.95) {Clock, IdGenerator};
+\draw[arr] (6,2.45) -- (6,2.05);
+% database
+\node[box, minimum width=4cm, minimum height=10mm] at (6,1.5) {\textbf{SQLite file (WAL)}\\[-1pt]{\scriptsize\color{black!60}append-only triggers, CHECK rules}};
+\end{tikzpicture}
+}
 \end{center}
 
 A deposit, transfer or reversal passes the api checks, then runs its four steps inside one write transaction. Reads take a snapshot and never block that writer.
