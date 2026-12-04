@@ -45,4 +45,4 @@ SRS (`docs/srs/Team007_SRS_Submission.pdf`).
 | Walkthrough of one requirement from brain note to ADR, code and test | `docs/demo/requirement-walkthrough.md` (FR-2.6) |
 | Review note for each stage | `brain/projects/financial-ledger/stage-1-review.md` to `stage-4-review.md` |
 | Final release tag | `v1.0.0` (Stage 4), `v1.0.1` (this documentation); `CHANGELOG.md` |
-| Final project report | [`docs/final-report.md`](final-report.md) and [`docs/final-report.pdf`](final-report.pdf) (6 pages); LaTeX source [`docs/final-report.tex`](final-report.tex) |
+| Final project report | [`docs/Team007_Report.pdf`](Team007_Report.pdf) (6 pages), compiled from [`docs/Team007_Report.tex`](Team007_Report.tex) |
