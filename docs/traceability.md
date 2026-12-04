@@ -89,6 +89,17 @@ unless a path is given.
 | AI-3 ai-session note | #69 | I: `ai-session-2026-11-28-stage-4-preparation` | - | `ai-session-2026-11-28-stage-4-preparation` |
 | PR-4 final release | #69, #70 | I: `CHANGELOG.md` 1.0.0, tag `v1.0.0` | - | `keep-a-changelog`, `semantic-versioning` |
 
+## Course submission map (after release 1.0.0)
+
+| Requirement | Issue | Test / verification | Skill | Brain note / document |
+|---|---|---|---|---|
+| SE-2 design matches the code | #76 | I: `docs/design/architecture.md` sections 2 and 4 | - | ADR-0005 |
+| SE-3, SB-3 ADR for the Stage 3 implementation choices | #76 | T: `validate_adrs.py` (5 ADRs) | - | ADR-0005, `rfc-9457-problem-details`, `openapi-specification-3-1` |
+| TQ-3, TQ-4, TQ-SEC test cases | #76 | I: `docs/testing.md` test cases TC-01 to TC-48 | simulate-transfer | - |
+| TQ-7 skill evaluation results | #76 | I: `docs/testing.md` skill evaluation results | all five skills | - |
+| TQ-8 defect index | #76 | I: `docs/defects.md`; T: the regression test in each row | - | - |
+| SE-7 where each deliverable is | #76 | I: `docs/submissions.md`, `tests/README.md`, `skills/README.md` | - | - |
+
 ## Product and quality requirements (seeded from SRS Appendix D)
 
 | Requirement | Method | Issue | Test / verification | Skill | Brain note |
