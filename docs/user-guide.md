@@ -28,7 +28,7 @@ curl -s $B/health
 ```
 
 ```json
-{"status":"ok","database":"ok","version":"1.0.0"}
+{"status":"ok","database":"ok","version":"1.0.1"}
 ```
 
 Rules worth knowing before you start:

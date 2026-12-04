@@ -7,16 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-04
+
+Documentation for the course submissions; no change to the API or its behaviour.
+
 ### Added
 
+- Final project report: `docs/final-report.md` and `docs/final-report.pdf` (6 pages), with the architecture diagram `docs/final-report-architecture.png` (#78).
 - `docs/submissions.md`: every deliverable of course Submissions 1 to 4 mapped to its path, with the reason where our path differs from the brief (#76).
 - `docs/testing.md`: testing entry point with 48 test cases (input and expected result), the execution results of 2026-12-04 and the skill evaluation results; `docs/defects.md`: index of all eight defects with their issues and regression tests (TQ-3, TQ-4, TQ-7, TQ-8).
 - `tests/README.md` and `skills/README.md`: where the Java tests and the brain skills are, and why (SK-0, ADR-0001).
 - ADR-0005: one problem writer for all errors, and a hand-written OpenAPI contract - the two Stage 3 implementation choices that replace parts of ADR-0001 and ADR-0004 (SE-3).
 
+### Changed
+
+- Version 1.0.1 in `pom.xml`, `GET /health` and `docs/api/openapi.yaml`; README status.
+
 ### Fixed
 
-- `docs/design/architecture.md` names the packages and class signatures as built (`ReconciliationReport` is in `service`; `IdempotencyService.execute`; `LedgerRepository.insertTransaction`/`insertEntry`) (SE-2).
+- `docs/testing/skill-evaluations.md`: the Stage 1 human fidelity review, done by Suhith in the PR #18 review, was still marked pending (TQ-7).
+- `docs/design/architecture.md` names the packages and class signatures as built (`ReconciliationReport` is in `service`; `IdempotencyService.execute`; `LedgerRepository.insertTransaction`/`insertEntry`), and its diagrams match the code: `createdAt` is text, errors go through `ProblemWriter`, `Clock` is in `config` (SE-2; review of #77).
 
 ## [1.0.0] - 2026-12-01
 
@@ -87,7 +97,8 @@ Stage 1 - Requirements.
 - CI skeleton on GitHub Actions: build/lint/test, secret scanning, SKILL.md and brain-note validation (PR-5, SEC-8, SEC-9).
 - Development plan (SE-4), traceability matrix (SE-5), skill evaluation record (TQ-7) and regression tests (TQ-8).
 
-[Unreleased]: https://github.com/Rohithmanne13/SE-Lab-Project/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/Rohithmanne13/SE-Lab-Project/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/Rohithmanne13/SE-Lab-Project/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/Rohithmanne13/SE-Lab-Project/compare/v0.3.0...v1.0.0
 [0.3.0]: https://github.com/Rohithmanne13/SE-Lab-Project/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/Rohithmanne13/SE-Lab-Project/compare/v0.1.0...v0.2.0
