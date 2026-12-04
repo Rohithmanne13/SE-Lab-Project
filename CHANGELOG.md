@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- The Stage 4 demonstration runbook `docs/demo/stage-4-demo.md` describes release 1.0.1: `/health` reports version 1.0.1, and the release step shows v1.0.0 and v1.0.1 (#80).
+
 ## [1.0.1] - 2026-12-04
 
 Documentation for the course submissions; no change to the API or its behaviour.
