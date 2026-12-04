@@ -19,12 +19,14 @@ A backend that exposes a RESTful API to create users and per-currency wallets, m
 
 | Path | What it is |
 |---|---|
+| `docs/submissions.md` | Where each course submission item is (Submissions 1 to 4). |
 | `docs/srs/` | Submitted SRS - the requirements baseline (PDF and DOCX). |
 | `docs/api/` | API contract `openapi.yaml` (OpenAPI 3.1) and the Postman collection (SE-7, UI-2). |
 | `docs/user-guide.md` | Step-by-step usage of FR-1 to FR-5 with cURL. |
 | `docs/demo/` | Stage 4 review: demonstration runbook and the FR-2.6 requirement walkthrough. |
 | `docs/design/` | Architecture, data model, behaviour (UML/ER diagrams) and error codes (SE-2). |
 | `docs/adr/` | Architecture Decision Records (SE-3). |
+| `docs/testing.md`, `docs/defects.md` | Testing entry point (test cases, latest results, skill evaluations) and defect index. |
 | `docs/testing/` | Test plan and results, defect log, skill evaluations, performance results (TQ-7, TQ-8). |
 | `src/` | Java service (Spring Boot): `main/` code, `test/` tests (ADR-0001). |
 | `pom.xml`, `mvnw`, `.mvn/`, `config/checkstyle/` | Maven build (via the Maven Wrapper) and lint rules. |
@@ -35,7 +37,7 @@ A backend that exposes a RESTful API to create users and per-currency wallets, m
 | `skills/` | Agent Skills (`SKILL.md` folders): `brain-ingest`, `brain-refine`, `brain-query`, `local-check`, `simulate-transfer`. |
 | `scripts/ci/` | Validators and reports used by CI. |
 | `scripts/nfr/` | Load, crash-recovery and timing checks of the non-functional requirements. |
-| `tests/` | Python tests of the skills, scripts and documentation. |
+| `tests/` | Python tests of the skills, scripts and documentation; `tests/README.md` maps the Java tests in `src/test/java/`. |
 | `.env.example` | Every configuration variable with a dummy value. |
 | `AGENTS.md` | Rules for AI coding agents working in this repository. |
 | `CONTRIBUTING.md` | Workflow, branching strategy, reviews, releases. |

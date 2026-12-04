@@ -78,3 +78,4 @@ Done by Dhanush and Abhiram, two pull requests each; each reviews and merges the
 | 4.4 | Release 1.0.0 preparation: version, CHANGELOG, README, review points, AI-session note | PR-4, SB-2, AI-3 | Abhiram (#69) | Done |
 | 4.5 | Final release tag `v1.0.0` (SRS release 1.0) | PR-4 | Abhiram (#70) | Done at the release |
 | 4.6 | Live review: demonstration, skills live, walkthrough | FR-1-FR-5, SK-3-SK-5, SE-5 | Dhanush and Abhiram (#71) | At the review |
+| 4.7 | Map every course submission item to its path; testing entry point with test cases and results; defect index; ADR-0005; architecture drift fixed | SE-2, SE-3, SE-4, SE-5, SE-7, TQ-7, TQ-8 | Rohith (#76) | Done |

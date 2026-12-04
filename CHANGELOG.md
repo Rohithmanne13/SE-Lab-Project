@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `docs/submissions.md`: every deliverable of course Submissions 1 to 4 mapped to its path, with the reason where our path differs from the brief (#76).
+- `docs/testing.md`: testing entry point with 48 test cases (input and expected result), the execution results of 2026-12-04 and the skill evaluation results; `docs/defects.md`: index of all eight defects with their issues and regression tests (TQ-3, TQ-4, TQ-7, TQ-8).
+- `tests/README.md` and `skills/README.md`: where the Java tests and the brain skills are, and why (SK-0, ADR-0001).
+- ADR-0005: one problem writer for all errors, and a hand-written OpenAPI contract - the two Stage 3 implementation choices that replace parts of ADR-0001 and ADR-0004 (SE-3).
+
+### Fixed
+
+- `docs/design/architecture.md` names the packages and class signatures as built (`ReconciliationReport` is in `service`; `IdempotencyService.execute`; `LedgerRepository.insertTransaction`/`insertEntry`) (SE-2).
+
 ## [1.0.0] - 2026-12-01
 
 Stage 4 - Review. Release 1.0 of the SRS: the final release of the project.

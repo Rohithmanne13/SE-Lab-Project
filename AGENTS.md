@@ -26,6 +26,7 @@ Instructions for AI coding agents (Claude Code, Copilot, Codex and similar) work
 | `docs/api/` | API contract `openapi.yaml` (source of truth for the API, SE-7) and the Postman collection (UI-2). |
 | `docs/demo/` | Stage 4 review: demonstration runbook (`stage-4-demo.md`) and requirement walkthrough (`requirement-walkthrough.md`). |
 | `tests/` | Python tests of the skills, CI scripts, NFR helpers and API documentation (TQ-8). |
+| `docs/submissions.md`, `docs/testing.md`, `docs/defects.md` | Where each course submission item is; testing entry point with test cases and latest results; defect index. |
 | `docs/` | SRS, course material, design (`docs/design/`), ADRs (`docs/adr/`), development plan, traceability matrix, test documentation. |
 | `.github/workflows/ci.yml` | CI: build/lint/test, secret scan, SKILL.md validation, brain-note validation. |
 
