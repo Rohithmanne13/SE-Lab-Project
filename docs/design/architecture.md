@@ -1,6 +1,6 @@
 # Architecture
 
-Stage 2 design of the Financial Ledger & Digital Wallet API (SRS SE-2). It refines the SRS analysis models (Figures 1-4) into the structure we build in Stage 3. Decisions behind it: [ADR-0001](../adr/0001-implementation-stack.md) (stack), [ADR-0002](../adr/0002-transactions-concurrency-idempotency.md) (transactions), [ADR-0003](../adr/0003-ledger-integrity-hash-chain.md) (ledger integrity), [ADR-0004](../adr/0004-http-error-model.md) (errors). Data model: [data-model.md](data-model.md). Behaviour: [behaviour.md](behaviour.md). Error catalogue: [error-codes.md](error-codes.md).
+Stage 2 design of the Financial Ledger & Digital Wallet API (SRS SE-2). It refines the SRS analysis models (Figures 1-4) into the structure we build in Stage 3. Decisions behind it: [ADR-0001](../adr/0001-implementation-stack.md) (stack), [ADR-0002](../adr/0002-transactions-concurrency-idempotency.md) (transactions), [ADR-0003](../adr/0003-ledger-integrity-hash-chain.md) (ledger integrity), [ADR-0004](../adr/0004-http-error-model.md) (errors), [ADR-0005](../adr/0005-error-writer-and-hand-written-contract.md) (one error writer, hand-written OpenAPI contract). Sections 2 and 4 were updated after Stage 3 to name the classes as built (#76). Data model: [data-model.md](data-model.md). Behaviour: [behaviour.md](behaviour.md). Error catalogue: [error-codes.md](error-codes.md).
 
 ## 1. System context
 
@@ -24,12 +24,12 @@ Code lives under `edu.iiitb.team007.ledger`. Dependencies point one way only - `
 
 | Package | Responsibility | Main classes (Stage 3) | Requirements |
 |---|---|---|---|
-| `api` | HTTP: routing, request DTOs and validation, filters, problem details | `HealthController`, `UserController`, `WalletController`, `TransferController`, `TransactionController`, `AdminController`, `ApiExceptionHandler`, `RequestIdFilter`, `PayloadSizeFilter`, `ApiKeyFilter` | FR-0, FR-6.4, CI-3, CI-4, UI-3 |
-| `service` | Business rules and units of work | `UserService`, `WalletService`, `DepositService`, `TransferService`, `ReversalService`, `QueryService`, `ReconciliationService`, `IdempotencyService`, `PostingService` | FR-1-FR-6, BR-1-BR-9 |
-| `domain` | Immutable value types | `User`, `Wallet`, `LedgerTransaction`, `LedgerEntry`, `Direction`, `TransactionType`, `ErrorCode`, `ApiException`, `ReconciliationReport` | DR-1, CON-3 |
+| `api` | HTTP: routing, request DTOs and validation, filters, problem details, documentation pages | `HealthController`, `UserController`, `WalletController`, `TransferController`, `TransactionController`, `AdminController`, `DocsController`, `RequestIdFilter`, `PayloadSizeFilter`, `ApiKeyFilter`, `JsonBodies`, `ApiExceptionHandler`, `ProblemWriter` (ADR-0005) | FR-0, FR-6.4, CI-3, CI-4, UI-1, UI-3 |
+| `service` | Business rules, units of work and the JSON views they return | `UserService`, `WalletService`, `DepositService`, `TransferService`, `ReversalService`, `QueryService`, `ReconciliationService` (+ `ReconciliationReport`), `IdempotencyService`, `PostingService`, `SystemAccounts`, `TransactionViews` | FR-1-FR-6, BR-1-BR-9 |
+| `domain` | Immutable value types and money rules | `User`, `Wallet`, `LedgerTransaction`, `LedgerEntry`, `IdempotencyRecord`, `Direction`, `TransactionType`, `Money`, `LedgerMath`, `ErrorCode`, `ApiException` | DR-1, CON-3 |
 | `persistence` | SQL via `JdbcTemplate`, transactions, migrations | `TransactionRunner`, `UserRepository`, `WalletRepository`, `LedgerRepository`, `IdempotencyRepository`, `DatabaseHealth`, `Jdbc*` implementations, `SqliteDataSourceConfig`, `MigrationRunner` | SI-1-SI-4, DR-2-DR-7 |
-| `support` | Provider interfaces for external dependencies, shared helpers | `IdGenerator` (`UuidIdGenerator`), `java.time.Clock` bean, `HashChain`, `RequestFingerprint`, `CanonicalJson` | SE-6, FR-2.4, FR-4.4 |
-| `config` | Typed configuration from environment variables | `LedgerProperties`, `JacksonConfig` | OE-3, DR-6, SEC-5 |
+| `support` | Provider interfaces for external dependencies, shared helpers | `IdGenerator` (`UuidIdGenerator`), `HashChain`, `RequestFingerprint`, `CanonicalJson`, `Sha256`, `Timestamps`, `Uuids` | SE-6, FR-2.4, FR-4.4 |
+| `config` | Typed configuration from environment variables; the clock provider | `LedgerProperties`, `ApiKeys`, `SupportedCurrencies`, `JacksonConfig`, `TimeConfig` (the `java.time.Clock` bean) | OE-3, DR-6, FR-1.3, SEC-5, SE-6 |
 
 ```mermaid
 flowchart TB
@@ -132,25 +132,31 @@ classDiagram
         CREDIT
     }
     class PostingService {
-        +LedgerTransaction post(type, entries, ...)
+        +Posted post(type, currency, amount, description, reversesId, legs)
     }
     class TransferService {
-        +TransferResult transfer(key, request)
+        +IdempotentResult transfer(key, fingerprint, sourceId, destinationId, amount, currency, description)
     }
     class IdempotencyService {
-        +Optional~StoredResponse~ lookup(key, fingerprint)
-        +void record(key, fingerprint, txnId, status, body)
+        +String fingerprint(method, path, body)$
+        +IdempotentResult execute(key, fingerprint, post)
+    }
+    class IdempotencyRepository {
+        <<interface>>
+        +Optional~IdempotencyRecord~ find(key)
+        +void insert(IdempotencyRecord)
     }
     class TransactionRunner {
         <<interface>>
-        +T inWriteTransaction(Callback~T~)
-        +T inReadTransaction(Callback~T~)
+        +T inWriteTransaction(Supplier~T~)
+        +T inReadTransaction(Supplier~T~)
     }
     class LedgerRepository {
         <<interface>>
         +long nextSequence()
         +String lastHash()
-        +void insert(LedgerTransaction, List~LedgerEntry~)
+        +void insertTransaction(LedgerTransaction)
+        +void insertEntry(LedgerEntry)
     }
     class WalletRepository {
         <<interface>>
@@ -158,7 +164,7 @@ classDiagram
         +void updateBalance(UUID, long)
     }
     class HashChain {
-        +String entryHash(prevHash, entry)
+        +String entryHash(LedgerEntry)$
     }
     User "1" --> "0..*" Wallet : owns
     LedgerTransaction "1" *-- "2..*" LedgerEntry : has
@@ -168,14 +174,15 @@ classDiagram
     LedgerEntry --> Direction
     TransferService --> IdempotencyService
     TransferService --> PostingService
-    TransferService --> TransactionRunner
     TransferService --> WalletRepository
+    IdempotencyService --> TransactionRunner
+    IdempotencyService --> IdempotencyRepository
     PostingService --> LedgerRepository
     PostingService --> WalletRepository
     PostingService --> HashChain
 ```
 
-`DepositService` and `ReversalService` follow the same pattern as `TransferService`: one `TransactionRunner.inWriteTransaction(...)` call that uses `IdempotencyService` and `PostingService` (ADR-0002 step 3).
+`DepositService` and `ReversalService` follow the same pattern as `TransferService`: `IdempotencyService.execute(...)` opens one `TransactionRunner.inWriteTransaction(...)`, looks the key up, runs the service's posting work through `PostingService` and stores the idempotency record before COMMIT (ADR-0002 step 3).
 
 ## 5. API surface -> components
 

@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted (2026-11-23)
+Accepted (2026-11-23). The "Error responses" row and the springdoc note in Consequences are replaced by ADR-0005.
 
 ## Context
 
