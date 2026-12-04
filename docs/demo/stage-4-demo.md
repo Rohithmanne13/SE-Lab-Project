@@ -159,7 +159,7 @@ terminal while it works.
 
 ## 10. Release and process (Dhanush)
 
-On GitHub show: the releases **v1.0.0** (Stage 4) and **v1.0.1** (the final report `docs/final-report.pdf` and the
+On GitHub show: the releases **v1.0.0** (Stage 4) and **v1.0.1** (the final report `docs/Team007_Report.pdf` and the
 submission map `docs/submissions.md`) and `CHANGELOG.md`; the Actions tab (every pull request green on the four
 required checks, PR-5); `docs/testing/defect-log.md` (defects with issues and regression tests, TQ-8);
 `docs/testing/test-plan.md` (results); `docs/traceability.md` (SE-5); the review notes of all four stages in

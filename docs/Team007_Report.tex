@@ -1,13 +1,15 @@
-% Team 007 - Final Report: Financial Ledger & Digital Wallet API
-% LaTeX version of docs/final-report.md (same text). Compile with pdflatex (run twice).
-% Needs final-report-architecture.png in the same folder.
+% Team 007 - Report: Financial Ledger & Digital Wallet API
+% Team007_Report.tex - final project report. Compile with pdflatex (run twice) or tectonic.
+% Self-contained: the architecture diagram is drawn with TikZ below.
 \documentclass[10pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
-\usepackage[a4paper,margin=18mm]{geometry}
+\usepackage[a4paper,margin=14mm]{geometry}
 \usepackage{microtype}
 \usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
 \usepackage{xcolor}
 \usepackage{array}
 \usepackage{booktabs}
@@ -22,7 +24,7 @@
 \definecolor{codebg}{gray}{0.94}
 \definecolor{linkblue}{RGB}{26,79,160}
 \hypersetup{colorlinks=true,urlcolor=linkblue,linkcolor=linkblue,
-  pdftitle={Team 007 Final Report: Financial Ledger and Digital Wallet API},
+  pdftitle={Team 007 Report: Financial Ledger and Digital Wallet API},
   pdfauthor={Team 007: Manne Rohith Sai, Sunnapu Suhith Reddy, Rudraraju Dhanush Varma, Abhiram P B S}}
 
 % inline code: monospace, slightly smaller, may break after / _ - .
@@ -30,10 +32,11 @@
 
 % compact, readable layout
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{4pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{6em}
 \setlist[itemize]{leftmargin=*,topsep=2pt,itemsep=2pt,parsep=0pt}
 \titleformat{\section}{\large\bfseries}{}{0pt}{}[\vspace{1pt}\titlerule]
-\titlespacing*{\section}{0pt}{10pt}{4pt}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
 
 % tables: small type, ragged-right wrapping columns
 \renewcommand{\arraystretch}{1.15}
@@ -42,9 +45,9 @@
 \AtBeginEnvironment{xltabular}{\small}
 
 \begin{document}
-{\LARGE\bfseries Team 007 Final Report: Financial Ledger \& Digital Wallet API\par}
+{\Large\bfseries Team 007 Report: Financial Ledger \& Digital Wallet API\par}
 \vspace{4pt}
-{\color{black!70}4 December 2026 \textperiodcentered{} Team 007: Manne Rohith Sai (team lead), Sunnapu Suhith Reddy, Rudraraju Dhanush Varma, Abhiram P B S\par}
+{\color{black!70}4 December 2026 \textperiodcentered{} Team 007: Manne Rohith Sai, Sunnapu Suhith Reddy, Rudraraju Dhanush Varma, Abhiram P B S\par}
 \vspace{2pt}
 
 \section*{1. Cover and summary}
@@ -54,7 +57,7 @@ We built and released (\code{v1.\allowbreak{}0.\allowbreak{}1}) a REST backend f
 \begin{xltabular}{\linewidth}{@{}>{\bfseries}p{0.22\linewidth}X@{}}
 \toprule
 Team & Team 007, Software Engineering Lab, IIIT Bangalore \\
-Members & Manne Rohith Sai (BT2024144, team lead), Sunnapu Suhith Reddy (BT2024066), Rudraraju Dhanush Varma (BT2024211), Abhiram P B S (BT2024166) \\
+Members & Manne Rohith Sai (BT2024144), Sunnapu Suhith Reddy (BT2024066), Rudraraju Dhanush Varma (BT2024211), Abhiram P B S (BT2024166) \\
 Project & Project 2: Financial Ledger \& Digital Wallet API \\
 Repository & \href{https://github.com/Rohithmanne13/SE-Lab-Project}{github.com/Rohithmanne13/SE-Lab-Project}, tag \code{v1.\allowbreak{}0.\allowbreak{}1}. \code{docs/\allowbreak{}submissions.\allowbreak{}md} maps every course deliverable to its path \\
 Requirements baseline & \code{docs/\allowbreak{}srs/\allowbreak{}Team007\_\allowbreak{}SRS\_\allowbreak{}Submission.\allowbreak{}pdf}: 179 requirement IDs, frozen after Stage 1 \\
@@ -101,12 +104,52 @@ CI-1 (TLS beyond localhost) & Not done, by scope & Release 1.0 runs only on loca
 Our central decision: correctness lives in the database's single-writer transaction, not in application locks. Every deposit, transfer and reversal is one \code{BEGIN IMMEDIATE} unit of work that takes SQLite's only write lock before the first balance is read, so races and double charges cannot happen by construction.
 
 \begin{center}
-\includegraphics[width=0.74\linewidth]{final-report-architecture.png}
+\resizebox{0.66\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\footnotesize,
+  box/.style={draw=black!45, rounded corners=2pt, align=center, inner sep=2pt},
+  layer/.style={draw=black!35, rounded corners=4pt},
+  lbl/.style={anchor=west, font=\sffamily\footnotesize\bfseries},
+  sub/.style={font=\sffamily\scriptsize, text=black!60},
+  arr/.style={-{Stealth[length=1.8mm]}, draw=black!45}]
+% title
+\node[font=\sffamily\small\bfseries] at (6,9.25) {Every money request is one transaction holding the single SQLite write lock};
+% api layer
+\draw[layer] (0,7.35) rectangle (12,8.85);
+\node[lbl] at (0.2,8.55) {api: HTTP, authentication, validation};
+\node[box, minimum width=3.6cm, minimum height=6mm] at (2.1,7.85) {Filters: ID, size, API key};
+\node[box, minimum width=3.6cm, minimum height=6mm] at (6.0,7.85) {Controllers: strict JSON};
+\node[box, minimum width=3.6cm, minimum height=6mm] at (9.9,7.85) {Errors: RFC 9457 problems};
+\draw[arr] (6,7.35) -- (6,6.95);
+% service layer
+\draw[layer] (0,4.35) rectangle (12,6.95);
+\node[lbl] at (0.2,6.65) {service: business rules, units of work};
+\draw[rounded corners=3pt, draw=blue!60, line width=0.9pt, fill=blue!6] (0.3,4.55) rectangle (8.95,6.35);
+\node[anchor=west, font=\sffamily\scriptsize\bfseries] at (0.45,6.1) {One BEGIN IMMEDIATE transaction holds the write lock to COMMIT};
+\node[box, fill=white, minimum width=1.8cm, minimum height=9mm] (s1) at (1.40,5.2) {\textbf{Look up key}\\[-1pt]{\scriptsize\color{black!60}replay or 422}};
+\node[box, fill=white, minimum width=1.8cm, minimum height=9mm] (s2) at (3.45,5.2) {\textbf{Check funds}\\[-1pt]{\scriptsize\color{black!60}and wallets}};
+\node[box, fill=white, minimum width=1.8cm, minimum height=9mm] (s3) at (5.50,5.2) {\textbf{Post entries}\\[-1pt]{\scriptsize\color{black!60}and balances}};
+\node[box, fill=white, minimum width=1.8cm, minimum height=9mm] (s4) at (7.55,5.2) {\textbf{Store reply}\\[-1pt]{\scriptsize\color{black!60}then COMMIT}};
+\draw[arr] (s1) -- (s2);
+\draw[arr] (s2) -- (s3);
+\draw[arr] (s3) -- (s4);
+\node[box, minimum width=2.5cm, minimum height=13mm] at (10.5,5.35) {\textbf{Reconciliation}\\[-1pt]{\scriptsize\color{black!60}and queries: one}\\[-2pt]{\scriptsize\color{black!60}read snapshot}};
+\draw[arr] (6,4.35) -- (6,3.95);
+% persistence layer
+\draw[layer] (0,2.45) rectangle (12,3.95);
+\node[lbl] at (0.2,3.65) {persistence: SQL behind interfaces tests can replace};
+\node[box, minimum width=3.6cm, minimum height=6mm] at (2.1,2.95) {TransactionRunner};
+\node[box, minimum width=3.6cm, minimum height=6mm] at (6.0,2.95) {Repositories: plain SQL};
+\node[box, minimum width=3.6cm, minimum height=6mm] at (9.9,2.95) {Clock, IdGenerator};
+\draw[arr] (6,2.45) -- (6,2.05);
+% database
+\node[box, minimum width=4cm, minimum height=10mm] at (6,1.5) {\textbf{SQLite file (WAL)}\\[-1pt]{\scriptsize\color{black!60}append-only triggers, CHECK rules}};
+\end{tikzpicture}
+}
 \end{center}
 
 A deposit, transfer or reversal passes the api checks, then runs its four steps inside one write transaction. Reads take a snapshot and never block that writer.
 
-\textbf{Structure (CON-5, SE-6).} Code is layered \code{api} $\rightarrow$ \code{service} $\rightarrow$ \code{persistence}, with dependencies pointing one way, plus \code{domain} (value types, money rules), \code{support} (hashing, IDs) and \code{config}. Every external dependency sits behind an interface that tests replace: \code{TransactionRunner}, the repositories, \code{DatabaseHealth}, \code{Clock} and \code{IdGenerator}. Two guards back the rules: \code{LedgerJdbc} throws if a repository is used outside a unit of work, so no balance can be read outside its transaction (FR-3.2); and \code{PostingService}, the only code that changes a balance, refuses an unbalanced transaction, a negative non-system balance or a value beyond 2\textasciicircum{}53 - 1 before writing anything.
+\textbf{Structure (CON-5, SE-6).} Code is layered \code{api} $\rightarrow$ \code{service} $\rightarrow$ \code{persistence}, with dependencies pointing one way, plus \code{domain} (value types, money rules), \code{support} (hashing, IDs) and \code{config}. Every external dependency sits behind an interface that tests replace: \code{TransactionRunner}, the repositories, \code{DatabaseHealth}, \code{Clock} and \code{IdGenerator}. Two guards back the rules: \code{LedgerJdbc} throws if a repository is used outside a unit of work, so no balance can be read outside its transaction (FR-3.2); and \code{PostingService}, the only code that changes a balance, refuses an unbalanced transaction, a negative non-system balance or a value beyond $2^{53} - 1$ before writing anything.
 
 \textbf{Design decisions}, each an ADR that cites a brain note and the alternatives we rejected:
 
@@ -215,12 +258,12 @@ We used two assistants: Claude Code (Claude Opus 5.5) for the six sessions recor
 
 \section*{7. Team process}
 
-Rohith led the team, and we worked in pairs that reviewed each other: Rohith and Suhith in Stages 1 and 3, Dhanush and Abhiram in Stages 2 and 4. Every change went through an issue, a branch, a pull request, four green CI checks and the partner's approval. \code{main} is protected, so no one could push to it directly.
+We worked in pairs that reviewed each other: Rohith and Suhith in Stages 1 and 3, Dhanush and Abhiram in Stages 2 and 4. Every change went through an issue, a branch, a pull request, four green CI checks and the partner's approval. \code{main} is protected, so no one could push to it directly.
 
 \textbf{Roles} (from the commit history and pull requests)
 
 \begin{itemize}
-  \item \textbf{Manne Rohith Sai (team lead):} wrote and committed the SRS; set up Stage 1 (vault, brain-ingest, CI skeleton, AGENTS.md); wrote the Stage 3 product code (ledger core, API, transfers, reversals, reconciliation); ran the Claude Code sessions that prepared each stage; the submission documentation and release 1.0.1.
+  \item \textbf{Manne Rohith Sai:} wrote and committed the SRS; set up Stage 1 (vault, brain-ingest, CI skeleton, AGENTS.md); wrote the Stage 3 product code (ledger core, API, transfers, reversals, reconciliation); ran the Claude Code sessions that prepared each stage; the submission documentation and release 1.0.1.
   \item \textbf{Sunnapu Suhith Reddy:} reviewed Stage 1, including the fidelity check, and Rohith's Stage 3 and submission PRs. In Stage 3 he built the test plan and coverage gate, the OpenAPI contract, simulate-transfer, the load and crash tests, the user guide and Postman collection, and the wrap-up.
   \item \textbf{Rudraraju Dhanush Varma:} brain-refine, brain-query and local-check in Stage 2; the FR-2.6 walkthrough, demo runbook and Stage 4 review note; Stage 4 presenter.
   \item \textbf{Abhiram P B S:} the ADRs, design documents, service skeleton and release 0.2.0 in Stage 2; the Stage 4 evaluations and release 1.0.0; Stage 4 presenter.

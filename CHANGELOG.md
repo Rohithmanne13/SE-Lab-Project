@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The final report is one submission version: `docs/Team007_Report.pdf`, compiled from the self-contained `docs/Team007_Report.tex` (architecture diagram drawn in TikZ); `docs/final-report.md`, `.pdf` and `.tex` removed; no "team lead" label (#82).
+
 ### Fixed
 
 - The Stage 4 demonstration runbook `docs/demo/stage-4-demo.md` describes release 1.0.1: `/health` reports version 1.0.1, and the release step shows v1.0.0 and v1.0.1 (#80).
