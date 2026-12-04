@@ -16,13 +16,13 @@ Time: about 25 minutes plus questions. Every member must be able to explain any 
 | 5 | brain-query live (section 7) | SK-3 | Dhanush | 2 |
 | 6 | Walkthrough of FR-2.6 from brain note to ADR, code and test (section 8, `requirement-walkthrough.md`) | SE-5 | Abhiram | 4 |
 | 7 | simulate-transfer end to end and local-check live (section 9) | SK-5, SK-4 | Abhiram | 3 |
-| 8 | Final release v1.0.0, CI history, defect log, traceability (section 10) | PR-4, PR-5, TQ-8, SE-5 | Dhanush | 2 |
+| 8 | Final releases v1.0.0 and v1.0.1, CI history, defect log, traceability (section 10) | PR-4, PR-5, TQ-8, SE-5 | Dhanush | 2 |
 
 Dhanush presents 12 minutes, Abhiram 11. Use one demo laptop for everything (switching laptops costs time). The other laptop stays ready as a backup.
 
 ## 2. Before the review (day before, about 30 minutes)
 
-1. `git checkout main && git pull` - the demo uses the released `main` (tag `v1.0.0`).
+1. `git checkout main && git pull` - the demo uses the released `main` (tag `v1.0.1` or later).
 2. Build once, so the review does not wait for Maven: `sh ./mvnw -B -q -DskipTests package`.
 3. Install the client: Postman desktop (<https://www.postman.com/downloads/>, free account) - or Bruno
    (<https://www.usebruno.com/>, no account), which imports the same collection (UI-2).
@@ -52,7 +52,7 @@ curl -s http://127.0.0.1:8000/health
 echo "clientKey: $LEDGER_CLIENT_KEYS"; echo "adminKey: $LEDGER_ADMIN_KEYS"
 ```
 
-`/health` answers `{"status":"ok","database":"ok","version":"1.0.0"}`. In Postman open the collection, tab
+`/health` answers `{"status":"ok","database":"ok","version":"1.0.1"}`. In Postman open the collection, tab
 **Variables**, and paste the two keys into the **Current value** column of `clientKey` and `adminKey` - never into
 "Initial value", which Postman may sync, and never into the repository (CON-9).
 
@@ -159,7 +159,8 @@ terminal while it works.
 
 ## 10. Release and process (Dhanush)
 
-On GitHub show: the release **v1.0.0** and `CHANGELOG.md`; the Actions tab (every pull request green on the four
+On GitHub show: the releases **v1.0.0** (Stage 4) and **v1.0.1** (the final report `docs/final-report.pdf` and the
+submission map `docs/submissions.md`) and `CHANGELOG.md`; the Actions tab (every pull request green on the four
 required checks, PR-5); `docs/testing/defect-log.md` (defects with issues and regression tests, TQ-8);
 `docs/testing/test-plan.md` (results); `docs/traceability.md` (SE-5); the review notes of all four stages in
 `brain/projects/financial-ledger/` (SB-2).
