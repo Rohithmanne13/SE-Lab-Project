@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted (2026-11-23)
+Accepted (2026-11-23). Decision 2's use of Spring `ProblemDetail` is replaced by ADR-0005 (one `ProblemWriter` for filters and controllers); the rest stands.
 
 ## Context
 
