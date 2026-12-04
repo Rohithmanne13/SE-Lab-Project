@@ -13,7 +13,7 @@ Documentation for the course submissions; no change to the API or its behaviour.
 
 ### Added
 
-- Final project report: `docs/final-report.md` and `docs/final-report.pdf` (6 pages), with the architecture diagram `docs/final-report-architecture.png` (#78).
+- Final project report: `docs/final-report.md` and `docs/final-report.pdf` (6 pages), its LaTeX source `docs/final-report.tex` (same text; compile with pdflatex), and the architecture diagram `docs/final-report-architecture.png` (#78).
 - `docs/submissions.md`: every deliverable of course Submissions 1 to 4 mapped to its path, with the reason where our path differs from the brief (#76).
 - `docs/testing.md`: testing entry point with 48 test cases (input and expected result), the execution results of 2026-12-04 and the skill evaluation results; `docs/defects.md`: index of all eight defects with their issues and regression tests (TQ-3, TQ-4, TQ-7, TQ-8).
 - `tests/README.md` and `skills/README.md`: where the Java tests and the brain skills are, and why (SK-0, ADR-0001).
