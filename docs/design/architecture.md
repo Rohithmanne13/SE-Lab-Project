@@ -36,7 +36,7 @@ flowchart TB
     subgraph api["api"]
         filters["Filters:<br/>RequestId -> PayloadSize -> ApiKey"]
         controllers["Controllers + request DTOs<br/>(Bean Validation)"]
-        handler["ApiExceptionHandler<br/>(RFC 9457 ProblemDetail)"]
+        handler["ApiExceptionHandler + ProblemWriter<br/>(RFC 9457 problems, ADR-0005)"]
     end
     subgraph service["service"]
         posting["PostingService<br/>(balanced entries, hash chain)"]
@@ -49,15 +49,19 @@ flowchart TB
         jdbc["Jdbc* implementations<br/>(parameterised SQL)"]
     end
     subgraph support["support (providers)"]
-        clock["Clock"]
         ids["IdGenerator"]
         hash["HashChain / RequestFingerprint"]
     end
+    subgraph cfg["config"]
+        clock["Clock (TimeConfig)"]
+    end
     filters --> controllers --> ops
+    filters -.-> handler
     controllers -.-> handler
     ops --> idem
     ops --> posting
     ops --> runner
+    idem --> runner
     posting --> repos
     idem --> repos
     repos --> jdbc
@@ -75,7 +79,7 @@ External dependencies sit behind interfaces so tests can substitute them:
 | Dependency | Interface | Production implementation | Test substitute |
 |---|---|---|---|
 | Database | `UserRepository`, `WalletRepository`, `LedgerRepository`, `IdempotencyRepository`, `DatabaseHealth`, `TransactionRunner` | `Jdbc*` classes on SQLite | fresh database file per test (TQ-5); fakes for unit tests |
-| Time | `java.time.Clock` | `Clock.systemUTC()` | `Clock.fixed(...)` - deterministic `created_at` and hashes |
+| Time | `java.time.Clock` (bean in `config/TimeConfig`) | `Clock.systemUTC()` | `Clock.fixed(...)` - deterministic `created_at` and hashes |
 | Identifiers | `IdGenerator` | random UUID v4 (RFC 9562) | sequential test IDs |
 | Hashing | `HashChain`, `RequestFingerprint` | SHA-256 (JDK `MessageDigest`) | same code, pinned by known test vectors |
 
@@ -89,7 +93,7 @@ classDiagram
         +String name
         +String email
         +boolean system
-        +Instant createdAt
+        +String createdAt
     }
     class Wallet {
         +UUID walletId
@@ -97,7 +101,7 @@ classDiagram
         +String currency
         +long balance
         +boolean system
-        +Instant createdAt
+        +String createdAt
     }
     class LedgerTransaction {
         +UUID transactionId
@@ -106,7 +110,7 @@ classDiagram
         +long amount
         +String description
         +UUID reversesTransactionId
-        +Instant createdAt
+        +String createdAt
     }
     class LedgerEntry {
         +UUID entryId
@@ -116,7 +120,7 @@ classDiagram
         +Direction direction
         +long amount
         +String currency
-        +Instant createdAt
+        +String createdAt
         +String prevHash
         +String entryHash
     }
