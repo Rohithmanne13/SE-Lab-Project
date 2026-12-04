@@ -4,7 +4,7 @@ Team 007 - Software Engineering Lab, IIIT Bangalore (Project 2).
 
 A backend that exposes a RESTful API to create users and per-currency wallets, move money between wallets with idempotent transfers, and keep a tamper-evident double-entry ledger in SQLite, so that money is never lost, created or double-charged, even under retries and concurrent requests.
 
-**Status: Release 1.0.0 - Stage 4 (Review), the final release of the SRS scope.** The complete API of the SRS is implemented (FR-0 to FR-6) with unit, integration, system, negative, precision, security and concurrency tests, a coverage gate in CI, all five Agent Skills, the OpenAPI contract with Swagger UI, a Postman collection, the usage guide and the Stage 4 review material in `docs/demo/`.
+**Status: Release 1.0.1 - the final release of the SRS scope (1.0.0, Stage 4) plus the course-submission documentation.** The complete API of the SRS is implemented (FR-0 to FR-6) with unit, integration, system, negative, precision, security and concurrency tests, a coverage gate in CI, all five Agent Skills, the OpenAPI contract with Swagger UI, a Postman collection, the usage guide and the Stage 4 review material in `docs/demo/`.
 
 ## Team
 
@@ -19,7 +19,8 @@ A backend that exposes a RESTful API to create users and per-currency wallets, m
 
 | Path | What it is |
 |---|---|
-| `docs/submissions.md` | Where each course submission item is (Submissions 1 to 4). |
+| `docs/submissions.md` | Where each course submission item is (Submissions 1 to 4) - start here. |
+| `docs/final-report.md`, `docs/final-report.pdf` | Final project report (6 pages). |
 | `docs/srs/` | Submitted SRS - the requirements baseline (PDF and DOCX). |
 | `docs/api/` | API contract `openapi.yaml` (OpenAPI 3.1) and the Postman collection (SE-7, UI-2). |
 | `docs/user-guide.md` | Step-by-step usage of FR-1 to FR-5 with cURL. |

@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Financial Ledger & Digital Wallet API
-  version: 1.0.0
+  version: 1.0.1
   summary: Per-currency wallets, idempotent transfers and a tamper-evident double-entry ledger on SQLite.
   description: |
     REST API of Team 007's Financial Ledger & Digital Wallet service (SE Lab, IIIT Bangalore), release 1.0 scope
@@ -57,7 +57,7 @@ paths:
           content:
             application/json:
               schema: {$ref: '#/components/schemas/Health'}
-              example: {status: ok, database: ok, version: 1.0.0}
+              example: {status: ok, database: ok, version: 1.0.1}
         '503':
           description: The database cannot be used.
           headers:
@@ -65,7 +65,7 @@ paths:
           content:
             application/json:
               schema: {$ref: '#/components/schemas/Health'}
-              example: {status: degraded, database: unavailable, version: 1.0.0}
+              example: {status: degraded, database: unavailable, version: 1.0.1}
 
   /api/v1/users:
     post:
